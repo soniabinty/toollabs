@@ -1,0 +1,39 @@
+<div class="max-w-3xl mx-auto mt-10 p-6 bg-white shadow-xl rounded-2xl">
+  <h1 class="text-3xl font-bold text-center mb-6">Word Counter Tool</h1>
+
+  <textarea
+    [(ngModel)]="text"
+    (input)="analyzeText()"
+    class="w-full h-40 p-4 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-400"
+    placeholder="Type or paste your text here..."
+  ></textarea>
+
+  <!-- Stats -->
+  <div class="grid grid-cols-3 gap-4 mt-6 text-center">
+    <div class="bg-gray-100 p-4 rounded-lg">
+      <p class="text-xl font-bold">{{ words }}</p>
+      <p class="text-gray-500">Words</p>
+    </div>
+    <div class="bg-gray-100 p-4 rounded-lg">
+      <p class="text-xl font-bold">{{ sentences }}</p>
+      <p class="text-gray-500">Sentences</p>
+    </div>
+    <div class="bg-gray-100 p-4 rounded-lg">
+      <p class="text-xl font-bold">{{ characters }}</p>
+      <p class="text-gray-500">Characters</p>
+    </div>
+  </div>
+
+  <!-- Buttons -->
+  <div class="flex gap-3 mt-6 justify-center">
+    <button (click)="toUpper()" class="bg-blue-500 text-white px-4 py-2 rounded-lg">
+      UPPERCASE
+    </button>
+    <button (click)="toLower()" class="bg-green-500 text-white px-4 py-2 rounded-lg">
+      lowercase
+    </button>
+    <button (click)="clearText()" class="bg-red-500 text-white px-4 py-2 rounded-lg">
+      Clear
+    </button>
+  </div>
+</div>
